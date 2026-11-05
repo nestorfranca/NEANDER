@@ -1,7 +1,7 @@
 module lab_final(
     input   wire            clk/*Clock*/, rst/*Reset*/,
     input   wire    [7:0]   AC_in/*X*/, RDM/*Y*/,
-    input   wire    [3:0]   opcode/*(sel_ula)Sinal de controle enviado do controlador*/,
+    input   wire    [2:0]   opcode/*(sel_ula)Sinal de controle enviado do controlador*/,
     input   wire            carga_AC/*Sinal do controlador que habilita gravar o dado no registrado AC*/,
     input   wire            carga_NZ/*Sinal do controlador que verifica se o resultado da ULA é negativo e zero*/,
     output  reg     [7:0]   AC_out/*Acumulador de saida*/,
@@ -15,13 +15,13 @@ module lab_final(
     always @(*) begin
 
         case (opcode)
-            4'b0001 : ula_out = AC_in;          /*Operação STA - armazena na memória o valor de AC*/
-            4'b0010 : ula_out = RDM;            /*Operação LDA - carrega em AC o valor da memória*/
-            4'b0011 : ula_out = AC_in + RDM;    /*Operação ADD - soma o valor de AC com o valor de RDM*/
-            4'b0100 : ula_out = AC_in | RDM;    /*Operação OR  - faz um ou bit a bit com valor de AC e de RDM*/
-            4'b0101 : ula_out = AC_in & RDM;    /*Operação AND - faz um and bit a bit com valor de AC e de RDM*/
-            4'b0110 : ula_out = ~AC_in;         /*Operação NOT - inverte o valor de AC*/
-            4'b0111 : ula_out = AC_in - RDM;    /*Operação SUB - subtrai o valor de AC com o valor de RDM*/
+            /*4'b0001 : ula_out = AC_in;          /*Operação STA - armazena na memória o valor de AC*/
+            4'b001 : ula_out = RDM;            /*Operação LDA - carrega em AC o valor da memória*/
+            4'b010 : ula_out = AC_in + RDM;    /*Operação ADD - soma o valor de AC com o valor de RDM*/
+            4'b011 : ula_out = AC_in | RDM;    /*Operação OR  - faz um ou bit a bit com valor de AC e de RDM*/
+            4'b100 : ula_out = AC_in & RDM;    /*Operação AND - faz um and bit a bit com valor de AC e de RDM*/
+            4'b101 : ula_out = ~AC_in;         /*Operação NOT - inverte o valor de AC*/
+            4'b110 : ula_out = AC_in - RDM;    /*Operação SUB - subtrai o valor de AC com o valor de RDM*/ //Nao implementado
             default: begin
                         ula_out  = AC_in;       /*Caso o opcade seja invalido, mantém o valor de AC*/
                     end
