@@ -15,7 +15,7 @@ module lab_final(
     always @(*) begin
 
         case (opcode)
-            /*4'b0001 : ula_out = AC_in;          /*Operação STA - armazena na memória o valor de AC*/
+            /*4'b0001 : ula_out = AC_in;        /*Operação STA - armazena na memória o valor de AC*/
             4'b001 : ula_out = RDM;            /*Operação LDA - carrega em AC o valor da memória*/
             4'b010 : ula_out = AC_in + RDM;    /*Operação ADD - soma o valor de AC com o valor de RDM*/
             4'b011 : ula_out = AC_in | RDM;    /*Operação OR  - faz um ou bit a bit com valor de AC e de RDM*/

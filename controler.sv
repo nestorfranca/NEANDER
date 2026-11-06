@@ -47,7 +47,7 @@ module controler (
     assign HLT = (instruction_reg == 4'b1111);
 
     // bits de controle
-    wire ULA_Y, ULA_ADD, ULA_OR, ULA_AND, ULA_NOT;
+    wire ULA_Y, ULA_ADD, ULA_OR, ULA_AND, ULA_NOT, ULA_SUB;
 
     assign carga_REM = time_reg_[0] | time_reg_[3]&(STA | LDA | ADD | OR | AND | NOT | JMP | JN&N | JZ&Z) | time_reg_-[5]&(STA | LDA | ADD | OR | AND);
     assign incre_PC  = time_reg_[1] | time_reg_[4]&(STA | LDA | ADD | OR | AND) | time_reg_[3]&(JN&~N | JZ&~Z);
@@ -63,6 +63,7 @@ module controler (
     assign carga_AC  = time_reg_[7]&(LDA | ADD | OR | AND) | time_reg_[3]&NOT;
     assign carga_NZ  = time_reg_[7]&(LDA | ADD | OR | AND) | time_reg_[3]&NOT;
     assign carga_PC  = time_reg_[5]&(JMP | JN&N | JZ&Z);
+    assign goto      = time_reg_[7]&(STA | LDA | ADD | OR | AND) | time_reg_[3]&(NOP | NOT | JN&~N | JZ&~Z) | time_reg_[5]&(JMP | JN&N | JZ&Z) | rst;
 
     always @(*) begin
         case (1'b1)
@@ -71,7 +72,7 @@ module controler (
             ULA_OR  : ULAop = 3'b011;   /*OR */
             ULA_AND : ULAop = 3'b100;   /*AND*/
             ULA_NOT : ULAop = 3'b101;   /*NOT*/
-            default : ULAop = 3'b000; // Default case
+            default : ULAop = 3'b000;   // Default case
         endcase
     end
 
