@@ -64,11 +64,6 @@ module controler (
     assign carga_NZ  = time_reg_[7]&(LDA | ADD | OR | AND) | time_reg_[3]&NOT;
     assign carga_PC  = time_reg_[5]&(JMP | JN&N | JZ&Z);
     assign goto      = time_reg_[7]&(STA | LDA | ADD | OR | AND) | time_reg_[3]&(NOP | NOT | JN&~N | JZ&~Z) | time_reg_[5]&(JMP | JN&N | JZ&Z) | rst;
-<<<<<<< HEAD
-
-=======
-   
->>>>>>> b9539d8 (tb)
     always @(*) begin
         case (1'b1)
             ULA_Y   : ULAop = 3'b001;   /*LDA*/

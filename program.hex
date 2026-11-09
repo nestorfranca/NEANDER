@@ -1,28 +1,6 @@
 @00
-20 80   // 00: LDA 80   -> AC = 05
-30 81   // 02: ADD 81   -> AC = 08
-10 82   // 04: STA 82   -> mem[82] = 08
-60      // 06: NOT      -> AC = F7, N=1
-90 0B   // 07: JN 0B    -> salta (N=1)
-20 83   // 09: LDA 83   -> PULADA (se executar, AC = FF)
-50 80   // 0B: AND 80   -> AC = 05
-40 81   // 0D: OR 81    -> AC = 07
-10 84   // 0F: STA 84   -> mem[84] = 07
-20 85   // 11: LDA 85   -> AC = 00, Z=1
-A0 17   // 13: JZ 17    -> salta (Z=1)
-20 80   // 15: LDA 80   -> PULADA
-90 1B   // 17: JN 1B    -> NÃO salta (N=0)
-80 1D   // 19: JMP 1D   -> salta
-20 83   // 1B: LDA 83   -> PULADA
-00      // 1D: NOP
-80 1E   // 1E: JMP 1E   -> loop infinito (equivale a parar)
+20 80 30 81 10 82 60 90 0B 20 83 50 80 40 81 10
+84 20 85 A0 17 20 80 90 1B 80 1D 20 83 00 80 1E
 
-// ===== DADOS =====
 @80
-05      // 80
-03      // 81
-@83
-FF      // 83 (armadilha: só aparece no AC se um salto falhar)
-@85
-00      // 85
-
+05 03 00 FF 00 00
