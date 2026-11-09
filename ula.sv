@@ -1,12 +1,12 @@
-module lab_final(
+module ula(
     input   wire            clk/*Clock*/, rst/*Reset*/,
     input   wire    [7:0]   AC_in/*X*/, RDM/*Y*/,
     input   wire    [2:0]   opcode/*(sel_ula)Sinal de controle enviado do controlador*/,
     input   wire            carga_AC/*Sinal do controlador que habilita gravar o dado no registrado AC*/,
     input   wire            carga_NZ/*Sinal do controlador que verifica se o resultado da ULA é negativo e zero*/,
     output  reg     [7:0]   AC_out/*Acumulador de saida*/,
-    output  wire            N/*Bit de sinal que indica que o resultado é negativo quando for 1*/,
-    output  wire            Z/*Bit de sinal que indica que o resutlado é zera*/
+    output  reg             N/*Bit de sinal que indica que o resultado é negativo quando for 1*/,
+    output  reg             Z/*Bit de sinal que indica que o resutlado é zera*/
 );
 
     reg  [7:0] ula_out;

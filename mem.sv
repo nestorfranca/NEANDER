@@ -8,6 +8,8 @@ module memory (
     reg [7:0] memory_array [0:255];
     reg [7:0] RDM, REM;
 
+    initial $readmemh("program.hex", memory_array);
+
     // REM: recebe o PC (sel=0) ou o RDM (sel=1); confira com o diagrama
     always @(posedge clk) begin
         if (rst) begin

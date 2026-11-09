@@ -3,16 +3,16 @@ module controler (
     input   wire            rst/**/,
     input   wire            N/**/, Z/**/,
     input   wire    [7:0]   instruction/**/,
-    output  reg     [2:0]   ULAop/**/
+    output  reg     [2:0]   ULAop/**/,
     output  wire            carga_REM, incre_PC, sel, carga_RDM,
     output  wire            read, write,
-    output  wire            carga_AC, carga_NZ, carga_PC,
+    output  wire            carga_AC, carga_NZ, carga_PC
 );
     
 
     // Registrador de tempo (RT)
     wire [7:0] time_reg_;
-    wire       goto;
+    wire       goto, carga_RI;
     time_reg time_reg_inst (
         .clk(clk),
         .goto(goto),
@@ -49,7 +49,7 @@ module controler (
     // bits de controle
     wire ULA_Y, ULA_ADD, ULA_OR, ULA_AND, ULA_NOT, ULA_SUB;
 
-    assign carga_REM = time_reg_[0] | time_reg_[3]&(STA | LDA | ADD | OR | AND | NOT | JMP | JN&N | JZ&Z) | time_reg_-[5]&(STA | LDA | ADD | OR | AND);
+    assign carga_REM = time_reg_[0] | time_reg_[3]&(STA | LDA | ADD | OR | AND | JMP | JN&N | JZ&Z) | time_reg_[5]&(STA | LDA | ADD | OR | AND);
     assign incre_PC  = time_reg_[1] | time_reg_[4]&(STA | LDA | ADD | OR | AND) | time_reg_[3]&(JN&~N | JZ&~Z);
     assign sel       = time_reg_[5]&(STA | LDA | ADD | OR | AND);
     assign carga_RDM = time_reg_[6]&STA;
@@ -64,7 +64,11 @@ module controler (
     assign carga_NZ  = time_reg_[7]&(LDA | ADD | OR | AND) | time_reg_[3]&NOT;
     assign carga_PC  = time_reg_[5]&(JMP | JN&N | JZ&Z);
     assign goto      = time_reg_[7]&(STA | LDA | ADD | OR | AND) | time_reg_[3]&(NOP | NOT | JN&~N | JZ&~Z) | time_reg_[5]&(JMP | JN&N | JZ&Z) | rst;
+<<<<<<< HEAD
 
+=======
+   
+>>>>>>> b9539d8 (tb)
     always @(*) begin
         case (1'b1)
             ULA_Y   : ULAop = 3'b001;   /*LDA*/
