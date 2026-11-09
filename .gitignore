@@ -1,5 +1,5 @@
-.log
-.history
-*xcelium.d
-.txt
-"ula_control.sv"
+
+.history/
+*xcelium.d/
+*.txt
+ula_control.sv
