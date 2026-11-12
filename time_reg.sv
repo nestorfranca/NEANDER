@@ -9,7 +9,7 @@ module time_reg(
     end
 
 endmodule
-
+/*
 t <= 8'b1; => 0000_0001
 
 t0 <= t7;
@@ -19,4 +19,4 @@ t3 <= t2;
 t4 <= t3;
 t5 <= t4;
 t6 <= t5;
-t7 <= t6;
+t7 <= t6;*/

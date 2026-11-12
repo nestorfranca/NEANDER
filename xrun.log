@@ -1,0 +1,69 @@
+xrun(64): 24.09-s001: (c) Copyright 1995-2024 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s001: Started on Nov 09, 2026 at 10:25:55 -03
+xrun
+	-64bit
+	tb.sv
+Loading snapshot worklib.tb:sv .................... Done
+xcelium> source /usr/local/cds/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> run
+xmsim: *W,DVEXACC: some objects excluded from $dumpvars due to access restrictions, use +access+r on command line for access to all objects.
+            File: ./tb.sv, line = 26, pos = 12
+           Scope: tb
+            Time: 0 FS + 0
+
+   4 | PC=00 | AC=00 | N=0 Z=0
+  20 | PC=02 | AC=05 | N=0 Z=0
+  36 | PC=04 | AC=08 | N=0 Z=0
+  52 | PC=06 | AC=08 | N=0 Z=0
+  60 | PC=07 | AC=f7 | N=1 Z=0
+  72 | PC=0b | AC=f7 | N=1 Z=0
+  88 | PC=0d | AC=05 | N=0 Z=0
+ 104 | PC=0f | AC=07 | N=0 Z=0
+ 120 | PC=11 | AC=07 | N=0 Z=0
+ 136 | PC=13 | AC=00 | N=0 Z=1
+ 148 | PC=17 | AC=00 | N=0 Z=1
+ 156 | PC=19 | AC=00 | N=0 Z=1
+ 168 | PC=1d | AC=00 | N=0 Z=1
+ 176 | PC=1e | AC=00 | N=0 Z=1
+ 188 | PC=1e | AC=00 | N=0 Z=1
+ 200 | PC=1e | AC=00 | N=0 Z=1
+ 212 | PC=1e | AC=00 | N=0 Z=1
+ 224 | PC=1e | AC=00 | N=0 Z=1
+ 236 | PC=1e | AC=00 | N=0 Z=1
+ 248 | PC=1e | AC=00 | N=0 Z=1
+ 260 | PC=1e | AC=00 | N=0 Z=1
+ 272 | PC=1e | AC=00 | N=0 Z=1
+ 284 | PC=1e | AC=00 | N=0 Z=1
+ 296 | PC=1e | AC=00 | N=0 Z=1
+ 308 | PC=1e | AC=00 | N=0 Z=1
+ 320 | PC=1e | AC=00 | N=0 Z=1
+ 332 | PC=1e | AC=00 | N=0 Z=1
+ 344 | PC=1e | AC=00 | N=0 Z=1
+ 356 | PC=1e | AC=00 | N=0 Z=1
+ 368 | PC=1e | AC=00 | N=0 Z=1
+ 380 | PC=1e | AC=00 | N=0 Z=1
+ 392 | PC=1e | AC=00 | N=0 Z=1
+FINAL: AC=00 Z=1 N=0 mem82=08 mem84=07
+
+===== MEMORIA (hex) =====
+     00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f
+00:  20 80 30 81 10 82 60 90 0b 20 83 50 80 40 81 10 
+10:  84 20 85 a0 17 20 80 90 1b 80 1d 20 83 00 80 1e 
+20:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+30:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+40:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+50:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+60:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+70:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+80:  05 03 08 ff 07 00 xx xx xx xx xx xx xx xx xx xx 
+90:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+a0:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+b0:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+c0:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+d0:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+e0:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+f0:  xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx 
+Simulation complete via $finish(1) at time 403 NS + 0
+./tb.sv:49     $finish;
+xcelium> exit
+TOOL:	xrun(64)	24.09-s001: Exiting on Nov 09, 2026 at 10:25:56 -03  (total: 00:00:01)
